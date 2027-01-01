@@ -37,7 +37,7 @@ def generate_invoice_no(customer_data):
                     if num > max_num:
                         max_num = num
                 except ValueError:
-                    pass
+                    passen
     return f"INV-{max_num + 1:03d}"
 
 def main():
@@ -64,6 +64,33 @@ def main():
 
         st.header("Dashboard")
         
+        DATA_FILE = "customers.json"
+        customer_data = load_data()
+        
+        if customer_data:
+            df = pd.DataFrame.from_dict(customer_data, orient='index')
+            st.dataframe(df)
+
+            customer_id = st.selectbox("Select Customer", list(customer_data.keys()))
+            if customer_id and st.button("Generate Invoice"):
+                customer = customer_data[customer_id]
+                new_invoice_no = generate_invoice_no(customer_data)
+                
+                # Add basic transaction logic placeholder
+                txn = {
+                    "invoice_no": new_invoice_no,
+                    "date": datetime.datetime.now().strftime("%Y-%m-%d"),
+                    "amount": 1000  # Example amount
+                }
+                if "transactions" not in customer:
+                    customer["transactions"] = []
+                customer["transactions"].append(txn)
+                save_data(customer_data)
+                st.success(f"Invoice {new_invoice_no} generated!")
+
+                html_content = f"<h1>Invoice {new_invoice_no}</h1><p>Date: {txn['date']}</p>"
+                st.markdown(generate_pdf_download_link(html_content), unsafe_allow_html=True)
+
         if st.button("Logout"):
             st.session_state.view_state = "menu"
             st.rerun()
