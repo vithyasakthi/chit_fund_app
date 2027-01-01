@@ -102,11 +102,11 @@ st.write(f"Phone: {customer['phone']}")
 paid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Paid")
 unpaid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Unpaid")
 total_amount = paid_amount + unpaid_amount
-​col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3)
 col1.metric("Paid Amount", f"Rs. {paid_amount:,.2f}")
 col2.metric("Unpaid Amount", f"Rs. {unpaid_amount:,.2f}")
 col3.metric("Total Amount", f"Rs. {total_amount:,.2f}")
-​st.subheader("Transaction History")
+st.subheader("Transaction History")
 transactions = customer["transactions"]
 if transactions:
 df = pd.DataFrame(transactions)
@@ -118,7 +118,7 @@ st.success("Changes saved!")
 st.rerun()
 else:
 st.write("No transactions yet.")
-​st.subheader("Add Transaction")
+st.subheader("Add Transaction")
 with st.form("add_trans_form"):
 order_no = st.number_input("Order Number", min_value=1, step=1)
 date = st.date_input("Date", datetime.date.today())
@@ -127,7 +127,7 @@ status = st.selectbox("Status", ["Unpaid", "Paid"])
 qty = st.number_input("Quantity", min_value=0, step=1, value=1)
 rate = st.number_input("Rate", min_value=0.0, step=100.0, value=0.0)
 submitted = st.form_submit_button("Save Transaction")
-​if submitted:
+if submitted:
 amount = qty * rate
 invoice_no = generate_invoice_no(customers)
 new_txn = {
@@ -143,10 +143,10 @@ new_txn = {
 customer["transactions"].append(new_txn)
 save_data(customers)
 st.rerun()
-​st.subheader("Generate & View Invoice")
+st.subheader("Generate & View Invoice")
 invoice_options = [txn["invoice_no"] for txn in transactions if "invoice_no" in txn]
 selected_inv = st.selectbox("Select Invoice Number to View", invoice_options)
-​if selected_inv:
+if selected_inv:
 txn = next((t for t in transactions if t.get("invoice_no") == selected_inv), None)
 if txn:
 st.write("---")
@@ -159,31 +159,31 @@ with colB:
 st.write(f"Invoice No: {txn.get('invoice_no')}")
 st.write(f"Date: {txn.get('date')}")
 st.write("Terms: Due on Receipt")
-​st.write("---")
+st.write("---")
 st.write(f"Bill To: {customer['name']}")
 st.write(f"Phone: {customer['phone']}")
 st.write("---")
-​items_data = [{
+items_data = [{
 "Description": txn.get("name", "Item"),
 "Quantity": txn.get("qty"),
 "Rate": txn.get("rate"),
 "Amount": txn.get("amount")
 }]
 st.table(pd.DataFrame(items_data))
-​colC, colD = st.columns([2, 1])
+colC, colD = st.columns([2, 1])
 with colC:
 st.write(f"Status: {txn.get('status')}")
 with colD:
 st.write(f"Sub Total: Rs. {txn.get('amount', 0):,.2f}")
 st.write(f"Total: Rs. {txn.get('amount', 0):,.2f}")
-​if txn.get("status") == "Unpaid":
+if txn.get("status") == "Unpaid":
 st.error(f"Balance Due: Rs. {txn.get('amount', 0):,.2f}")
 else:
 st.success("Amount Paid")
-​st.write("---")
+st.write("---")
 st.write("Thank you for your business.")
 st.write("Authorized Signature")
-​invoice_html = f"""
+invoice_html = f"""
 <h1>Sakthi Sitpance</h1>
 <p>Invoice No: {txn.get('invoice_no')}</p>
 <p>Date: {txn.get('date')}</p>
@@ -192,5 +192,5 @@ st.write("Authorized Signature")
 """
 st.markdown(generate_pdf_download_link(invoice_html), unsafe_allow_html=True)
 st.write("---")
-​if name == 'main':
+if name == 'main':
 main()
