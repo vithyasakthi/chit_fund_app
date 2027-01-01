@@ -16,10 +16,10 @@ return json.load(f)
 except Exception:
 return {}
 return {}
-​def save_data(data):
+def save_data(data):
 with open(DATA_FILE, "w") as f:
 json.dump(data, f, indent=4)
-​def generate_invoice_no(customer_data):
+def generate_invoice_no(customer_data):
 all_transactions = []
 for customer in customer_data.values():
 all_transactions.extend(customer.get("transactions", []))
