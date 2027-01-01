@@ -68,9 +68,9 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Total Revenue", f"Rs. {total_revenue:,.2f}")
 col2.metric("Paid Amount", f"Rs. {paid_amount:,.2f}")
 col3.metric("Unpaid Amount", f"Rs. {unpaid_amount:,.2f}")
-​def render_customer_view():
+def render_customer_view():
 customers = st.session_state.customers
-​if st.session_state.selected_customer is None:
+if st.session_state.selected_customer is None:
 st.subheader("Customers List")
 if not customers:
 st.write("No customers yet.")
