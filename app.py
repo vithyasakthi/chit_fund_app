@@ -99,7 +99,7 @@ st.session_state.selected_customer = None
 st.rerun()
 st.header(f"Transactions for {customer['name']}")
 st.write(f"Phone: {customer['phone']}")
-​paid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Paid")
+paid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Paid")
 unpaid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Unpaid")
 total_amount = paid_amount + unpaid_amount
 ​col1, col2, col3 = st.columns(3)
