@@ -88,7 +88,7 @@ cust_id = phone
 customers[cust_id] = {"name": name, "phone": phone, "transactions": []}
 save_data(customers)
 st.rerun()
-​else:
+else:
 cid = st.session_state.selected_customer
 customer = customers.get(cid)
 ​if not customer:
