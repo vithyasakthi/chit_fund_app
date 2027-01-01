@@ -1,4 +1,11 @@
+import base64
 import datetime
+def generate_pdf_download_link(html):
+    b64 = base64.b64encode(html.encode()).decode()
+    return f'<a href="data:application/pdf;base64,{b64}" download="invoice.pdf">Download PDF</a>'
+
+# இன்வாய்ஸ் காட்சியில் இதைப் பயன்படுத்தவும்
+# st.markdown(generate_pdf_download_link(invoice_html), unsafe_allow_html=True)
 import json
 import os
 import pandas as pd
@@ -223,3 +230,4 @@ def view_invoice(customer, invoice_no):
 
 if __name__ == '__main__':
     main()
+
