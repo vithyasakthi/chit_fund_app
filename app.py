@@ -78,7 +78,7 @@ for cid, customer in customers.items():
 if st.button(f"{customer['name']} - {customer['phone']}", key=cid):
 st.session_state.selected_customer = cid
 st.rerun()
-​st.subheader("Add New Customer")
+st.subheader("Add New Customer")
 with st.form("add_cust_form"):
 name = st.text_input("Name")
 phone = st.text_input("Phone Number")
