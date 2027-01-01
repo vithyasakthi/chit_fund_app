@@ -91,13 +91,13 @@ st.rerun()
 else:
 cid = st.session_state.selected_customer
 customer = customers.get(cid)
-​if not customer:
+if not customer:
 st.session_state.selected_customer = None
 st.rerun()
-​if st.button("← Back to Customers"):
+if st.button("← Back to Customers"):
 st.session_state.selected_customer = None
 st.rerun()
-​st.header(f"Transactions for {customer['name']}")
+st.header(f"Transactions for {customer['name']}")
 st.write(f"Phone: {customer['phone']}")
 ​paid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Paid")
 unpaid_amount = sum(float(txn.get("amount", 0)) for txn in customer["transactions"] if txn.get("status") == "Unpaid")
