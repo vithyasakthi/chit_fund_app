@@ -10,7 +10,7 @@ return f'<a href="data:application/pdf;base64,{b64}" download="invoice.pdf">Down
 'DATA_FILE="customers.json"'
 def load_data():
   if os.path.exists(DATA_FILE):
-    try:
+      try:
     with open(DATA_FILE, "r") as f:
     return json.load(f)
   except Exception:
