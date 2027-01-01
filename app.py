@@ -9,11 +9,11 @@ def generate_pdf_download_link(hdml):
 return f'<a href="data:application/pdf;base64,{b64}" download="invoice.pdf">Download PDF</a>'
 'DATA_FILE="customers.json"'
 def load_data():
-if os.path.exists(DATA_FILE):
-  try:
-  with open(DATA_FILE, "r") as f:
-  return json.load(f)
-except Exception:
+  if os.path.exists(DATA_FILE):
+    try:
+    with open(DATA_FILE, "r") as f:
+    return json.load(f)
+  except Exception:
 return {}
 return {}
 def save_data(data):
