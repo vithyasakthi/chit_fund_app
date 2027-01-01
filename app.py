@@ -4,7 +4,7 @@ import json
 import os
 import pandas as pd
 import streamlit as st
-​def generate_pdf_download_link(hdml):
+def generate_pdf_download_link(hdml):
   b64 = base64.b64encode(html.encode("utf-8")).decode("utf-8")
 return f'<a href="data:application/pdf;base64,{b64}" download="invoice.pdf">Download PDF</a>'
 ​DATA_FILE = "customers.json"
