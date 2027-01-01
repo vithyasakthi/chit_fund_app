@@ -23,7 +23,7 @@ def generate_invoice_no(customer_data):
 all_transactions = []
 for customer in customer_data.values():
 all_transactions.extend(customer.get("transactions", []))
-​max_num = 0
+max_num =0
 for customer_id, customer in customer_data.items():
 for txn in customer.get("transactions", []):
 if "invoice_no" in txn and txn["invoice_no"].startswith("INV-"):
@@ -34,28 +34,28 @@ max_num = num
 except ValueError:
 pass
 return f"INV-{max_num + 1:03d}"
-​def main():
+def main():
 st.title("Sakthi Chitfunds Management")
-​if "customers" not in st.session_state:
+if "customers" not in st.session_state:
 st.session_state.customers = load_data()
-​if "view_state" not in st.session_state:
+if "view_state" not in st.session_state:
 st.session_state.view_state = "Home"
-​if "selected_customer" not in st.session_state:
+if "selected_customer" not in st.session_state:
 st.session_state.selected_customer = None
-​menu = st.sidebar.radio("Go to:", ["Home", "Customers", "Totals"])
-​if menu == "Home":
+menu = st.sidebar.radio("Go to:", ["Home", "Customers", "Totals"])
+if menu == "Home":
 st.write("Welcome to Sakthi Chitfunds")
-​elif menu == "Customers":
+elif menu == "Customers":
 render_customer_view()
-​elif menu == "Totals":
+elif menu == "Totals":
 render_totals_view()
-​def render_totals_view():
+def render_totals_view():
 st.header("Totals View")
 customers = st.session_state.customers
 total_revenue = 0.0
 paid_amount = 0.0
 unpaid_amount = 0.0
-​for customer in customers.values():
+for customer in customers.values():
 for txn in customer.get("transactions", []):
 amt = float(txn.get("amount", 0))
 status = txn.get("status", "Unpaid")
@@ -64,7 +64,7 @@ if status == "Paid":
 paid_amount += amt
 else:
 unpaid_amount += amt
-​col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3)
 col1.metric("Total Revenue", f"Rs. {total_revenue:,.2f}")
 col2.metric("Paid Amount", f"Rs. {paid_amount:,.2f}")
 col3.metric("Unpaid Amount", f"Rs. {unpaid_amount:,.2f}")
